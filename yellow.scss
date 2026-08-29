@@ -1,0 +1,6 @@
+@import "color-lib";
+
+$color-val	 : $yellow-color-name;
+$color-theme : $yellow-color-hex;
+
+@import "_color-theme";

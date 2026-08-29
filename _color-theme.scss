@@ -1,0 +1,541 @@
+/* --------------------------------------------------------------------------
+ * Foundstrap  : Color Theme - #{$color-val}
+ *  
+ * file        : #{$color-val}.css
+ * Version     : 1.0
+ * Author      : foundstrap - team
+ * Author URI  : http://foundstrap.com
+ *
+ * Foundstrap Copyright 2015 All Rights Reserved.
+ * -------------------------------------------------------------------------- */
+
+ @import "compass/css3";
+
+$color-default 	: lower-bound($color-theme);
+$color-hover 	: upper-bound($color-theme);
+
+@mixin bg-color-extend {
+	background-color: $color-default;
+}
+
+@mixin bg-color-hover-extend {
+	background-color: $color-hover;
+}
+
+@mixin color-extend {
+	color: $color-default;
+}
+
+@mixin color-hover-extend {
+	color: $color-hover;
+}
+
+::selection {
+	background-color: $color-default;
+}
+
+::-moz-selection {
+	background-color: $color-default;
+}
+
+%bg-color 		{ @include bg-color-extend; }
+%bg-color-hover	{ @include bg-color-hover-extend; }
+%color 			{ @include color-extend; }
+%color-hover 	{ @include color-hover-extend; }
+
+a {
+	@extend %color;
+	&:hover {
+		@extend %color-hover;
+	}
+}
+
+.text-color {
+	@extend %color;
+}
+
+.slideshow .tp-bannertimer {
+	background: rgba(lower-bound($color-theme), 0.5);
+}
+
+#scrollUp {
+	@extend %bg-color;
+	&:hover {
+		@extend %bg-color-hover;
+	}
+}
+
+.action-header {
+	a:hover {
+		@extend %color-hover;
+	} 
+}
+
+.navigation-container {
+	border-top: 5px solid darken(lower-bound($color-theme), 8%);
+	@extend %bg-color;
+}
+
+.me-menu {
+	a {
+		&.active,
+		&:hover,
+		&:focus,
+		&.highlighted {
+			background: darken(lower-bound($color-theme), 8%);
+		}
+	}
+
+	ul {
+		a {
+			&.active,
+			&:hover,
+			&:focus,
+			&.highlighted {
+				@extend %color-hover;
+			}
+		}
+	}
+
+	a:hover span.sub-arrow,
+	a:focus span.sub-arrow,
+	a:active span.sub-arrow,
+	a.highlighted span.sub-arrow {
+		&:after {
+			@extend %color-hover;
+		}
+	}
+}
+
+#me-header.header-version2,
+#me-header.header-version3 {
+	.me-menu {
+		a {
+			&.active,
+			&:hover,
+			&:focus,
+			&.highlighted {
+				color: lower-bound($color-theme);
+				&:before {
+					background: lower-bound($color-theme);
+				}
+			}
+		}
+
+		ul a {
+			&.active,
+			&:hover,
+			&:focus,
+			&.highlighted {
+				color: lower-bound($color-theme);
+			}
+		}
+	}
+
+	.form-search-trigger {
+		&.active, &:hover {
+			color: lower-bound($color-theme);
+		}
+	}
+
+	.form-search {
+		.input-group-icon {
+			background: lower-bound($color-theme);
+		}
+	}
+}
+
+.form-search-trigger {
+	&.active, &:hover {
+		@extend %color-hover;
+	}
+}
+
+.form-search {
+	.form-control {
+		background: darken(lower-bound($color-theme), 8%);
+		color: lighten(lower-bound($color-theme), 10%);
+	}
+
+	.input-group-icon {
+		color: lighten(lower-bound($color-theme), 10%);
+	}
+
+	.form-control::-moz-placeholder {
+		color: lighten(lower-bound($color-theme), 10%);
+	}
+
+	.form-control:-ms-input-placeholder {
+		color: lighten(lower-bound($color-theme), 10%);
+	}
+
+	.form-control::-webkit-input-placeholder {
+		color: lighten(lower-bound($color-theme), 10%);
+	}
+}
+
+.icon-shape.circle, 
+.icon-shape.square, 
+.icon-shape.radius, 
+.text-shape.circle, 
+.text-shape.square, 
+.text-shape.radius{
+	@extend %bg-color;
+}
+
+.icon-shape.stroke, 
+.text-shape.stroke {
+	border-color: lower-bound($color-theme);
+	background: transparent;
+	span, i {
+		color: lower-bound($color-theme);
+	}
+}
+
+.button {
+	@extend %bg-color;
+	&:hover,
+	&:focus {
+		@extend %bg-color-hover;
+	}
+
+	&.button-border {
+		border-color: lower-bound($color-theme);
+		@extend %color;
+	}
+	
+	&.button-border:hover {
+		@extend %bg-color-hover;
+		border-color: upper-bound($color-theme);
+	}
+}
+
+.button.button-link {
+	@extend %color;
+	&:hover {
+		@extend %color-hover;
+	}
+}
+
+blockquote cite span {
+	@extend %bg-color;
+}
+
+#me-footer {
+	a {
+		&:hover {
+			@extend %color-hover;
+		}
+	}
+}
+
+.box-counter2 span {
+	@extend %color;
+}
+
+.box-counter {
+	i {
+		@extend %color;
+	}
+	
+	hr {
+		@extend %bg-color;
+	}
+}
+
+#slideshow-container {
+	.tp-rightarrow.default:hover:before,
+	.tp-leftarrow.default:hover:before {
+		@extend %color-hover;
+	}
+}
+
+.slideshow {
+	.slider-separator {
+		&:before {
+			@extend %bg-color;
+		}
+	}
+
+	.slider-button {
+		@extend %bg-color;
+		&:hover {
+			@extend %bg-color-hover;
+		}
+	}
+
+	.slider-list {
+		@extend %bg-color;		
+	}
+}
+
+.testimonial-carousel-nav {
+	.left-nav, .right-nav {
+		&:hover {
+			i {
+				@extend %color-hover;
+			}
+		}
+	}
+}
+
+.me-pricing {
+	.pricing-title {
+		@extend %bg-color;		
+	}
+	
+	.pricing-price {
+		@extend %bg-color-hover;
+	}
+}
+
+.pin-team {
+	@extend %bg-color;		
+
+	span {
+		@extend %bg-color;		
+		&:before {
+			border-color: lower-bound($color-theme) transparent;
+		}
+	}
+}
+
+.page-title {
+	@extend %color;
+}
+
+.me-breadcrumb a:hover,
+.post-title:hover {
+	@extend %color-hover;
+}
+
+.me-breadcrumb > .active,
+.services-list i,
+.widget-popular a,
+.blog-author .author-link {
+	@extend %color;
+}
+
+.information-box,
+.testimonial-description span,
+.me-team span,
+.me-team .social-icon a,
+.date-blog-information span,
+.badge,
+.sharing-box .social-list a,
+.comment-text .reply {
+	@extend %bg-color;		
+}
+
+.post-title, 
+.post-information a,
+.blog-author .author-link {
+	&:hover {
+		@extend %color-hover;
+	}
+}
+
+.blog-link {
+	a:hover {
+		@extend %color-hover;
+	}
+}
+
+.widget-category,
+.widget-archive,
+.widget-popular {
+	a {
+		&:hover {
+			@extend %color-hover;
+		}
+	}
+}
+
+.widget-twitter .twitter-text a, 
+.widget-twitter .twitter-text .at {
+	@extend %color;
+	&:hover, &:focus {
+		@extend %color-hover;
+	}
+}
+
+.blog-carousel-nav {
+	.left-nav,
+	.right-nav {
+		&:hover {
+			background: rgba(lower-bound($color-theme), 0.5);
+		}
+	}
+}
+
+.me-panel.fold {
+	@extend %bg-color;		
+	&:before {
+		border-color: $body-bg $body-bg darken(lower-bound($color-theme), 12%) darken(lower-bound($color-theme), 12%); 
+	}
+}
+
+.form-control:focus {
+   border-color: lower-bound($color-theme);
+}
+
+.widget-tag {
+	.tag-cloud {
+		a {
+			&:hover {
+				color: lower-bound($color-theme);
+				border-color: lower-bound($color-theme);
+			}
+		}
+	}
+}
+
+.image-content .img-overlay,
+.me-image .image-caption:after {
+	@extend %bg-color;		
+}
+
+.icon-shape i, 
+.icon-shape span, 
+.text-shape i, 
+.text-shape span {
+	@extend %color;		
+}
+
+h4.resp-accordion.resp-tab-active, 
+h4.resp-accordion.resp-tab-active:hover, 
+h4.resp-accordion.resp-tab-active:active, 
+.resp-tabs-list li.resp-tab-active, 
+.resp-tabs-list li.resp-tab-active:hover, 
+.resp-tabs-list li.resp-tab-active:active {
+	background: lower-bound($color-theme);
+	border: 1px solid lower-bound($color-theme);
+}
+
+h4.resp-accordion:hover,
+h4.resp-accordion:focus,
+.resp-tabs-list li:hover, 
+.resp-tabs-list li:focus { 
+	@extend %color;		
+}
+
+.me-list {
+	a:hover {
+		@extend %color-hover;
+	}
+}
+
+.portfolio-filter {
+	.button {
+		&.selected {
+			@extend %bg-color;
+		}
+
+		&:hover {
+			@extend %bg-color-hover;
+		}
+	}
+}
+
+.mejs-controls .mejs-time-rail .mejs-time-current,
+.mejs-controls .mejs-horizontal-volume-slider .mejs-horizontal-volume-current {
+	@extend %bg-color;
+}
+
+.pagination li a:hover,
+.pagination li.active a:hover {
+	border-color: upper-bound($color-theme);
+	@extend %bg-color-hover;
+}
+
+.pagination li.active a {
+	border-color: lower-bound($color-theme);
+	@extend %bg-color;
+}
+
+.circle-icon-list {
+	@extend %color;
+	i {
+		@extend %bg-color;
+	}
+}
+
+.contact-form {
+	label.focus {
+		@extend %bg-color;
+	}
+}
+
+#toggle-switcher {
+	&:hover {
+		i {
+			@extend %color-hover;
+		}
+	}
+
+	i {
+		@extend %color;
+	}
+}
+
+.button {
+	&.button-icon-right,
+	&.button-icon-left {
+		.button-icon {
+			background: darken(lower-bound($color-theme), 8%);
+		}
+
+		&:hover {
+			.button-icon {
+				@extend %bg-color-hover;
+			}
+		}
+	}
+}
+
+.dropcap.circle, 
+.dropcap.square,
+.highlight {
+	@extend %bg-color;
+}
+
+.promo-box:before,
+.progress-bar .progress-content {
+	@extend %bg-color;
+}
+
+.search-trigger,
+.menu-trigger {
+	@extend %color-hover;
+	background: darken(lower-bound($color-theme), 8%);
+	&.active,
+	&:hover {
+		@extend %color-hover;
+	}
+}
+
+@media screen and (max-width: 700px) {	
+	.me-menu a.active, 
+	.me-menu a:hover, 
+	.me-menu a:focus, 
+	.me-menu a.highlighted {
+		color: upper-bound($color-theme);
+	}
+
+	.search-trigger.active, 
+	.search-trigger:hover, 
+	.menu-trigger.active, 
+	.menu-trigger:hover {
+	}
+}
+
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+	.search-trigger,
+	.menu-trigger {
+		&.active,
+		&:hover {
+			color: #fff !important;
+			background: upper-bound($color-theme) !important;
+		}
+	}
+}

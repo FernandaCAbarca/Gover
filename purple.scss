@@ -1,0 +1,6 @@
+@import "color-lib";
+
+$color-val	 : $purple-color-name;
+$color-theme : $purple-color-hex;
+
+@import "_color-theme";

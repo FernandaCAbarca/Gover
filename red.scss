@@ -1,0 +1,6 @@
+@import "color-lib";
+
+$color-val	 : $red-color-name;
+$color-theme : $red-color-hex;
+
+@import "_color-theme";

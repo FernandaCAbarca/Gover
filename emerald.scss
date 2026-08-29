@@ -1,0 +1,6 @@
+@import "color-lib";
+
+$color-val	 : $emerald-color-name;
+$color-theme : $emerald-color-hex;
+
+@import "_color-theme";
